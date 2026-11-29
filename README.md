@@ -1,4 +1,4 @@
-# Dokumentasi: CRUD Mahasiswa
+# Dokumentasi: CRUD SIAKAD
 <br>
 <p align="center">
   <img src="images/beranda.png" alt="Tampilan Halaman Beranda SIAKAD" width="700"><br>
