@@ -72,3 +72,15 @@ INSERT INTO `matakuliah` (`kode`, `nama`, `sks`) VALUES
 ('SI104', 'Kecerdasan Buatan',           3),
 ('SI105', 'Data Warehouse',              3),
 ('SI106', 'Sistem Informasi Geografis',  3);
+
+-- ------------------------------------------------------------
+-- Tabel users untuk autentikasi login
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `users` (
+  `id`         INT AUTO_INCREMENT PRIMARY KEY,
+  `nama`       VARCHAR(100) NOT NULL,
+  `username`   VARCHAR(50) NOT NULL UNIQUE,
+  `password`   VARCHAR(255) NOT NULL,
+  `created_at` DATETIME NULL,
+  `updated_at` DATETIME NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
