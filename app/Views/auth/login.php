@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login SIAKAD</title>
+    <title>Login Siakad</title>
     <style>
         * { box-sizing: border-box; }
         body { font-family: Arial, sans-serif; background: #f1f5f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; color: #243247; }
-        .login-box { background: white; padding: 30px; width: 100%; max-width: 360px; border-radius: 10px; box-shadow: 0 4px 18px rgba(15, 23, 42, .12); }
+        .login-box { background: white; padding: 22px 30px 30px; width: 100%; max-width: 360px; border-radius: 10px; box-shadow: 0 4px 18px rgba(15, 23, 42, .12); }
+        .login-logo { display: block; width: 200px; max-width: 100%; max-height: 72px; height: auto; object-fit: contain; margin: 0 auto 32px; }
         h2 { text-align: center; margin: 0 0 22px; }
         label { display: block; font-weight: bold; margin: 14px 0 6px; }
         input { width: 100%; padding: 11px; border: 1px solid #b8c3d1; border-radius: 4px; font: inherit; }
@@ -19,7 +20,8 @@
 </head>
 <body>
     <main class="login-box">
-        <h2>Login SIAKAD</h2>
+        <img class="login-logo" src="<?= base_url('images/logo-itm.png') ?>" alt="Logo ITM">
+        <h2>Login Siakad</h2>
 
         <?php if ($message = session()->getFlashdata('error')): ?>
             <p class="alert error" role="alert"><?= esc($message) ?></p>
