@@ -1,22 +1,27 @@
 # Dokumentasi: SIAKAD dengan Login dan CRUD
 <br>
 <p align="center">
-  <img src="images/beranda.png" alt="Tampilan Halaman Beranda SIAKAD" width="700"><br>
+  <img src="public/images/HalamanBeranda.png" alt="Tampilan Halaman Beranda SIAKAD" width="700"><br>
   <em>Tampilan Halaman Beranda</em>
 </p>
 <br>
 <p align="center">
-  <img src="images/data_mahasiswa.png" alt="Tampilan Halaman Beranda SIAKAD" width="700"><br>
+  <img src="public/images/HalamanLogin.png" alt="Tampilan Halaman Beranda SIAKAD" width="700"><br>
+  <em>Tampilan Halaman Login</em>
+</p>
+<br>
+<p align="center">
+  <img src="public/images/HalamanDataMahasiswa.png" alt="Tampilan Halaman Beranda SIAKAD" width="700"><br>
   <em>Tampilan Halaman Data Mahasiswa</em>
 </p>
 <br>
 <p align="center">
-  <img src="images/data_dosen.png" alt="Tampilan Halaman Beranda SIAKAD" width="700"><br>
+  <img src="public/images/HalamanDataDosen.png" alt="Tampilan Halaman Beranda SIAKAD" width="700"><br>
   <em>Tampilan Halaman Data Dosen</em>
 </p>
 <br>
 <p align="center">
-  <img src="images/data_mata_kuliah.png" alt="Tampilan Halaman Beranda SIAKAD" width="700"><br>
+  <img src="public/images/HalamanDataMataKuliah.png" alt="Tampilan Halaman Beranda SIAKAD" width="700"><br>
   <em>Tampilan Halaman Data Mata Kuliah</em>
 </p>
 
