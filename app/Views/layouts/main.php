@@ -20,7 +20,6 @@
         .page-heading h2 { margin: 0; }
         .button, button { display: inline-block; border: 0; border-radius: 4px; padding: 9px 13px; background: #24588b; color: white; text-decoration: none; font: inherit; cursor: pointer; }
         .button:hover, button:hover { background: #173b65; }
-        .button-secondary { background: #64748b; }
         .button-danger { background: #b42318; }
         .inline-form { display: inline; }
         .actions { white-space: nowrap; }
@@ -46,9 +45,15 @@
     </header>
     <nav>
         <a href="<?= site_url('/') ?>">Beranda</a>
-        <a href="<?= site_url('mahasiswa') ?>">Mahasiswa</a>
-        <a href="<?= site_url('dosen') ?>">Dosen</a>
-        <a href="<?= site_url('mata-kuliah') ?>">Mata Kuliah</a>
+        <?php if (session()->get('logged_in')): ?>
+            <a href="<?= site_url('mahasiswa') ?>">Mahasiswa</a>
+        <?php else: ?>
+            <a href="<?= site_url('login') ?>">Login</a>
+        <?php endif; ?>
+        <?php if (session()->get('logged_in')): ?>
+            <a href="<?= site_url('dosen') ?>">Dosen</a>
+            <a href="<?= site_url('mata-kuliah') ?>">Mata Kuliah</a>
+        <?php endif; ?>
         <a href="<?= site_url('tentang') ?>">Tentang</a>
     </nav>
     <main>

@@ -3,6 +3,14 @@
 <?= $this->section('content') ?>
 
 <div class="page-heading">
+    <div>
+        <h2>Selamat Datang, <?= esc(session()->get('nama')) ?></h2>
+        <p>Username: <?= esc(session()->get('username')) ?></p>
+    </div>
+    <a class="button button-primary" href="<?= site_url('logout') ?>">Logout</a>
+</div>
+
+<div class="page-heading">
     <h2>Data Mahasiswa</h2>
     <a class="button" href="<?= site_url('mahasiswa/create') ?>">+ Tambah Mahasiswa</a>
 </div>
