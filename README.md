@@ -24,6 +24,11 @@
   <img src="public/images/HalamanDataMataKuliah.png" alt="Tampilan Halaman Beranda SIAKAD" width="700"><br>
   <em>Tampilan Halaman Data Mata Kuliah</em>
 </p>
+<br>
+<p align="center">
+  <img src="public/images/HalamanTentang.png" alt="Tampilan Halaman Beranda SIAKAD" width="700"><br>
+  <em>Tampilan Halaman Tentang</em>
+</p>
 
 ## Ruang lingkup
 
