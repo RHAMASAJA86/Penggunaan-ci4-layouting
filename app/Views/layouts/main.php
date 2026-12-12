@@ -4,19 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= esc($title ?? 'SIAKAD') ?></title>
+    <link rel="preload" as="image" href="<?= base_url('images/logo-itm-putih.png') ?>">
     <style>
+        html { overflow-y: scroll; }
         body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #243247; min-height: 100vh; display: flex; flex-direction: column; }
         header { background: #173b65; color: white; padding: 20px; }
         header h2, header p { margin: 0 0 6px; }
-        .site-brand { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; }
-        .logo { display: block; flex: 0 0 auto; width: 190px; max-width: 40vw; height: auto; }
+        .site-brand { position: relative; display: flex; align-items: center; min-height: 76px; gap: 16px; width: 100%; }
+        .logo { display: block; flex: 0 0 auto; width: 190px; max-width: 40vw; height: auto; object-fit: contain; }
         .site-brand-text { position: absolute; left: 50%; min-width: 0; transform: translateX(-50%); text-align: center; }
         .site-brand-text h2 { color: white; margin: 0 0 5px; }
         .site-brand-text p { color: #dbeafe; margin: 0; }
         nav { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 20px; background: #24588b; padding: 12px 20px; }
         nav a { color: white; text-decoration: none; }
         nav a:hover { text-decoration: underline; }
-        main { flex: 1; padding: 25px; min-height: 350px; background: white; margin: 20px; border-radius: 6px; }
+        main { flex: 1; padding: 25px; min-height: 350px; background: white; margin: 20px; border-radius: 6px; transition: opacity 0.15s ease; }
+        main.is-loading { opacity: 0.45; }
         footer { background: #173b65; color: white; padding: 15px; text-align: center; }
         table { border-collapse: collapse; width: 100%; }
         th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
@@ -52,7 +55,7 @@
 <body>
     <header>
         <div class="site-brand">
-            <img class="logo" src="<?= base_url('images/logo-itm-putih.png') ?>" alt="Lambang Institut Teknologi Mojosari Nganjuk">
+            <img class="logo" src="<?= base_url('images/logo-itm-putih.png') ?>" alt="Lambang Institut Teknologi Mojosari Nganjuk" decoding="async" fetchpriority="high">
             <div class="site-brand-text">
                 <h2>Sistem Informasi Akademik</h2>
                 <p>Program Studi Sistem Informasi</p>
@@ -72,9 +75,37 @@
         <?php endif; ?>
         <a href="<?= site_url('tentang') ?>">Tentang</a>
     </nav>
-    <main>
+    <main id="main-content">
         <?= $this->renderSection('content') ?>
     </main>
     <footer><p>Praktikum Pemrograman Web II - SIAKAD</p></footer>
+    <!-- Script sederhana untuk mengganti isi main saat klik menu nav -->
+    <script>
+        const mainEl = document.getElementById('main-content');
+
+        document.querySelectorAll('nav a[href]').forEach(link => {
+            link.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const url = link.href;
+                mainEl.classList.add('is-loading');
+
+                try {
+                    const res = await fetch(url);
+                    const html = await res.text();
+                    const doc = new DOMParser().parseFromString(html, 'text/html');
+                    const nextMain = doc.querySelector('#main-content');
+
+                    if (!nextMain) return location.href = url;
+                    mainEl.innerHTML = nextMain.innerHTML;
+                    document.title = doc.title || document.title;
+                    history.pushState(null, '', url);
+                } catch {
+                    location.href = url;
+                } finally {
+                    mainEl.classList.remove('is-loading');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
