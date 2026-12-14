@@ -11,3 +11,5 @@ class UserModel extends Model
     protected $allowedFields = ['nama', 'username', 'password'];
     protected $useTimestamps = true;
 }
+
+?>
